@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>UK National Rail Analytics Platform — Executive Infographic</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 2560px;
+    height: 1440px;
+    overflow: hidden;
+    background: radial-gradient(circle at 15% 15%, #111c36 0%, #090e1a 55%, #060911 100%);
+    color: #f8fafc;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+  }
+  .canvas {
+    width: 2560px;
+    height: 1440px;
+    padding: 44px 60px 36px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid rgba(56, 189, 248, 0.25);
+    padding-bottom: 22px;
+  }
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .logo-box {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 10px 18px;
+    height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+  }
+  .logo-box img {
+    max-height: 68px;
+    width: auto;
+    object-fit: contain;
+  }
+  .title-block {
+    text-align: center;
+    flex: 1;
+    padding: 0 30px;
+  }
+  .eyebrow {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #38bdf8;
+    margin-bottom: 6px;
+  }
+  .title-block h1 {
+    font-size: 46px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #ffffff 0%, #7dd3fc 50%, #34d399 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .subtitle {
+    font-size: 20px;
+    color: #94a3b8;
+    margin-top: 6px;
+  }
+
+  /* KPI Strip */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 22px;
+  }
+  .kpi-card {
+    background: linear-gradient(145deg, rgba(22, 33, 58, 0.95), rgba(13, 20, 38, 0.95));
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-top: 5px solid var(--accent, #38bdf8);
+    border-radius: 16px;
+    padding: 22px 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  }
+  .kpi-label {
+    font-size: 17px;
+    font-weight: 600;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  .kpi-value {
+    font-size: 44px;
+    font-weight: 900;
+    color: #ffffff;
+    margin: 8px 0 4px 0;
+  }
+  .kpi-sub {
+    font-size: 16px;
+    color: var(--accent, #38bdf8);
+    font-weight: 600;
+  }
+
+  /* Main 3-Column Grid */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1.15fr 1.05fr;
+    gap: 28px;
+    flex: 1;
+    margin: 24px 0;
+  }
+  .panel {
+    background: linear-gradient(160deg, rgba(19, 29, 51, 0.95), rgba(11, 17, 32, 0.98));
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 20px;
+    padding: 28px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+  }
+  .panel-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 16px;
+  }
+  .badge {
+    font-size: 14px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.15);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+
+  /* Bars */
+  .bar-row {
+    margin-bottom: 15px;
+  }
+  .bar-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #e2e8f0;
+  }
+  .bar-track {
+    width: 100%;
+    height: 16px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+  }
+
+  /* Spotlight Box */
+  .spotlight {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.16), rgba(127, 29, 29, 0.22));
+    border: 1px solid rgba(248, 113, 113, 0.4);
+    border-radius: 16px;
+    padding: 20px 22px;
+  }
+  .spotlight h3 {
+    font-size: 20px;
+    font-weight: 800;
+    color: #fca5a5;
+    margin-bottom: 10px;
+  }
+  .spotlight-route {
+    font-size: 24px;
+    font-weight: 900;
+    color: #ffffff;
+    margin-bottom: 12px;
+  }
+  .spotlight-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .sp-stat {
+    background: rgba(0,0,0,0.3);
+    border-radius: 10px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+  .sp-stat strong {
+    display: block;
+    font-size: 22px;
+    color: #fecaca;
+  }
+  .sp-stat span {
+    font-size: 13px;
+    color: #cbd5e1;
+  }
+
+  /* Revenue Split Cards */
+  .split-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .mini-card {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .mini-card h4 {
+    font-size: 16px;
+    color: #94a3b8;
+    margin-bottom: 6px;
+  }
+  .mini-card .big {
+    font-size: 28px;
+    font-weight: 800;
+    color: #34d399;
+  }
+  .mini-card .desc {
+    font-size: 15px;
+    color: #cbd5e1;
+    margin-top: 4px;
+  }
+
+  /* Forecast Table */
+  table.model-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 17px;
+  }
+  table.model-tbl th {
+    text-align: left;
+    padding: 12px 10px;
+    color: #94a3b8;
+    border-bottom: 2px solid rgba(255,255,255,0.1);
+    font-size: 15px;
+    text-transform: uppercase;
+  }
+  table.model-tbl td {
+    padding: 13px 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+  tr.winner td {
+    background: rgba(16, 185, 129, 0.14);
+    color: #6ee7b7;
+    font-weight: 800;
+  }
+
+  .impact-box {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(6, 78, 59, 0.25));
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    border-radius: 16px;
+    padding: 18px 22px;
+  }
+  .impact-box h3 {
+    font-size: 20px;
+    color: #6ee7b7;
+    margin-bottom: 8px;
+    font-weight: 800;
+  }
+  .impact-box p {
+    font-size: 17px;
+    line-height: 1.5;
+    color: #e2e8f0;
+  }
+
+  /* Footer */
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 16px;
+    font-size: 17px;
+    color: #94a3b8;
+  }
+  .team-list {
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo-box">
+      <img src="ITC.jpg.jpeg" alt="ITC Logo">
+    </div>
+    <div class="title-block">
+      <div class="eyebrow">ITC • Digital Egypt Pioneers Initiative (DEPI) — Graduation Project</div>
+      <h1>UK National Rail Analytics Platform</h1>
+      <div class="subtitle">End-to-End Operational Intelligence, Corridor Bottleneck Diagnostics &amp; 30-Day Demand Forecasting (Jan–May 2024)</div>
+    </div>
+    <div class="logo-box">
+      <img src="رواد مصرالرقميه.png" alt="DEPI Logo">
+    </div>
+  </div>
+
+  <!-- KPI STRIP -->
+  <div class="kpi-strip">
+    <div class="kpi-card" style="--accent:#38bdf8;">
+      <div class="kpi-label">Total Rides</div>
+      <div class="kpi-value">31,653</div>
+      <div class="kpi-sub">Jan 1 – Apr 30, 2024 (121 Days)</div>
+    </div>
+    <div class="kpi-card" style="--accent:#10b981;">
+      <div class="kpi-label">Total Revenue</div>
+      <div class="kpi-value">£741,921</div>
+      <div class="kpi-sub">Avg Ticket Price: £23.44</div>
+    </div>
+    <div class="kpi-card" style="--accent:#22c55e;">
+      <div class="kpi-label">On-Time Rate</div>
+      <div class="kpi-value">86.82%</div>
+      <div class="kpi-sub">27,481 Journeys On Time</div>
+    </div>
+    <div class="kpi-card" style="--accent:#f59e0b;">
+      <div class="kpi-label">Delayed Rides</div>
+      <div class="kpi-value">7.24%</div>
+      <div class="kpi-sub">2,292 Delayed Journeys</div>
+    </div>
+    <div class="kpi-card" style="--accent:#ef4444;">
+      <div class="kpi-label">Cancelled Rides</div>
+      <div class="kpi-value">5.94%</div>
+      <div class="kpi-sub">1,880 Cancelled | £38.7K Refunds</div>
+    </div>
+    <div class="kpi-card" style="--accent:#a855f7;">
+      <div class="kpi-label">May 2024 Forecast</div>
+      <div class="kpi-value">270.09</div>
+      <div class="kpi-sub">Predicted Rides / Day (MA-7D)</div>
+    </div>
+  </div>
+
+  <!-- MAIN 3-COLUMN CONTENT -->
+  <div class="main-grid">
+
+    <!-- COL 1: OPERATIONS & DELAY BOTTLENECKS -->
+    <div class="panel">
+      <div>
+        <div class="panel-title">
+          <span>Operational Delay Drivers</span>
+          <span class="badge">4,172 Disrupted Rides</span>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-head"><span>Weather</span><span>1,372 (32.9%)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%; background:linear-gradient(90deg,#38bdf8,#0284c7);"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>Signal Failure</span><span>970 (23.3%)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:71%; background:linear-gradient(90deg,#f59e0b,#d97706);"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>Staff Shortage</span><span>809 (19.4%)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:59%; background:linear-gradient(90deg,#fb7185,#e11d48);"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>Technical Issue</span><span>707 (16.9%)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:52%; background:linear-gradient(90deg,#a855f7,#7e22ce);"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>Traffic Congestion</span><span>314 (7.5%)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:23%; background:linear-gradient(90deg,#94a3b8,#64748b);"></div></div>
+        </div>
+      </div>
+
+      <div class="spotlight">
+        <h3>CRITICAL BOTTLENECK CORRIDOR</h3>
+        <div class="spotlight-route">Liverpool Lime Street → London Euston</div>
+        <div class="spotlight-stats">
+          <div class="sp-stat"><strong>19.87%</strong><span>On-Time Rate</span></div>
+          <div class="sp-stat"><strong>1,097</strong><span>Total Trips</span></div>
+          <div class="sp-stat"><strong>£13,126</strong><span>Refund Cost</span></div>
+          <div class="sp-stat"><strong>28,531</strong><span>Delay Mins</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COL 2: COMMERCIAL & PASSENGER INSIGHTS -->
+    <div class="panel">
+      <div>
+        <div class="panel-title">
+          <span>Revenue &amp; Station Demand</span>
+          <span class="badge">£741,921 Total</span>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-head"><span>Manchester Piccadilly</span><span>5,650 Rides</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%; background:linear-gradient(90deg,#10b981,#059669);"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>London Euston</span><span>4,954 Rides</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:88%; background:linear-gradient(90deg,#34d399,#10b981);"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>Liverpool Lime Street</span><span>4,561 Rides</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:81%; background:linear-gradient(90deg,#2dd4bf,#0d9488);"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>London Paddington</span><span>4,500 Rides</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:80%; background:linear-gradient(90deg,#38bdf8,#0284c7);"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>London Kings Cross</span><span>4,229 Rides</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:75%; background:linear-gradient(90deg,#60a5fa,#2563eb);"></div></div>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div class="mini-card">
+          <h4>Ticket Type Revenue</h4>
+          <div class="big">£309,274</div>
+          <div class="desc">Advance (41.7%) • Off-Peak £223K • Anytime £209K</div>
+        </div>
+        <div class="mini-card">
+          <h4>First Class Revenue Share</h4>
+          <div class="big">20.14%</div>
+          <div class="desc">£149,399 from just 9.66% of rides (3,058 trips)</div>
+        </div>
+        <div class="mini-card">
+          <h4>Digital Adoption</h4>
+          <div class="big">58.51%</div>
+          <div class="desc">Online: 18,521 rides vs Station: 13,132 rides</div>
+        </div>
+        <div class="mini-card">
+          <h4>Refund Exposure</h4>
+          <div class="big" style="color:#f87171;">£38,702</div>
+          <div class="desc">1,118 Refund Requests (3.53% of total rides)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COL 3: FORECASTING & STRATEGIC IMPACT -->
+    <div class="panel">
+      <div>
+        <div class="panel-title">
+          <span>Demand Forecasting (ML)</span>
+          <span class="badge">100 Train / 21 Test</span>
+        </div>
+
+        <table class="model-tbl">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>MAE</th>
+              <th>RMSE</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Baseline (Mean)</td>
+              <td>16.38</td>
+              <td>20.38</td>
+              <td>Benchmark</td>
+            </tr>
+            <tr>
+              <td>Seasonal Naive (Lag-7)</td>
+              <td>23.14</td>
+              <td>27.42</td>
+              <td>Benchmark</td>
+            </tr>
+            <tr class="winner">
+              <td>Moving Average (7D)</td>
+              <td>15.39</td>
+              <td>17.73</td>
+              <td>Winner (5.67% MAPE)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mini-card" style="border-left: 5px solid #38bdf8;">
+        <h4>Power BI Architecture (9 Interactive Pages)</h4>
+        <div class="desc" style="font-size:16px; line-height:1.5;">
+          Cover • Executive Overview • Operations • Demand • Passenger Usage • Sales &amp; Revenue • Forecast • Corridors &amp; Bottlenecks • Route Tooltip
+        </div>
+      </div>
+
+      <div class="impact-box">
+        <h3>Strategic Recovery Simulation</h3>
+        <p>
+          • Resolving <strong>Signal Failure</strong> lifts national On-Time Rate from <strong>86.82% → 89.88%</strong>.<br>
+          • Resolving <strong>Signal + Staff + Technical</strong> issues together raises On-Time Rate to <strong>94.67%</strong> and saves up to <strong>£13.1K+</strong> on the Liverpool–Euston corridor.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="team-list">
+      Team: Khalid Aladl (Team Leader &amp; Analyst) • Rasha Ragab (UI/UX &amp; Frontend) • Mohamed Omer (Backend Developer) • Salma Khalaf (Database &amp; Integration) • Ahmed Fikry (Tester &amp; Media)
+    </div>
+    <div>Supervisor: <strong>Dr. Ahmed Ayman</strong> | December 2026</div>
+  </div>
+
+</div>
+</body>
+</html>

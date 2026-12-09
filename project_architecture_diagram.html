@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>UK Train Rides - Project Architecture Diagram</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: #0b0f19;
+            color: #f8fafc;
+            font-family: 'Cairo', sans-serif;
+            padding: 30px;
+            width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header h1 {
+            font-size: 26px;
+            font-weight: 800;
+            color: #38bdf8;
+            margin-bottom: 6px;
+        }
+
+        .header p {
+            font-size: 14px;
+            color: #94a3b8;
+            direction: ltr;
+        }
+
+        .pipeline-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .stages-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+
+        .stage-card {
+            background: #131d31;
+            border-radius: 10px;
+            border: 1px solid #1e293b;
+            padding: 16px;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stage-1 { border-top: 4px solid #6366f1; }
+        .stage-2 { border-top: 4px solid #06b6d4; }
+        .stage-3 { border-top: 4px solid #f59e0b; }
+        .stage-4 { border-top: 4px solid #10b981; }
+        .stage-5 { border-top: 4px solid #ec4899; }
+
+        .stage-badge {
+            font-size: 11px;
+            font-weight: 700;
+            color: #94a3b8;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .stage-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #f8fafc;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .step-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex-grow: 1;
+        }
+
+        .step-item {
+            background: #0b1120;
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: 1px solid #1e293b;
+            font-size: 12px;
+            color: #cbd5e1;
+            line-height: 1.4;
+        }
+
+        .step-item strong {
+            display: block;
+            color: #38bdf8;
+            font-size: 12px;
+            margin-bottom: 2px;
+        }
+
+        .step-tech {
+            font-size: 10px;
+            color: #64748b;
+            font-family: 'JetBrains Mono', monospace;
+            margin-top: 2px;
+        }
+
+        /* Flow banner */
+        .flow-banner {
+            background: linear-gradient(90deg, #1e1b4b 0%, #064e3b 100%);
+            border-radius: 8px;
+            padding: 12px 20px;
+            border: 1px solid #334155;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .pages-showcase {
+            background: #131d31;
+            border-radius: 10px;
+            border: 1px solid #1e293b;
+            padding: 18px 20px;
+        }
+
+        .pages-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #f8fafc;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pages-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+        }
+
+        .page-box {
+            background: #0b1120;
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .page-box .page-num {
+            font-size: 10px;
+            color: #64748b;
+            font-weight: 700;
+        }
+
+        .page-box .page-name-en {
+            font-size: 12px;
+            font-weight: 700;
+            color: #38bdf8;
+            margin: 3px 0;
+            direction: ltr;
+        }
+
+        .page-box .page-name-ar {
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>مخطط مسار العمل وبنية المشروع الشاملة (Project Architecture & Pipeline)</h1>
+        <p>End-to-End Pipeline: Raw Data → Preprocessing → Feature Engineering → DAX Modeling → Machine Learning → Power BI Dashboard</p>
+    </div>
+
+    <div class="pipeline-container">
+        
+        <div class="flow-banner">
+            <span>🔹 مسار تدفق البيانات (Data Pipeline Flow):</span>
+            <span>استيراد ملف البيانات ➔ تنظيف وتجهيز ➔ هندسة الخصائص ➔ نمذجة المقاييس DAX ➔ التنبؤ الذكي بالـ Python ➔ لوحة Power BI</span>
+        </div>
+
+        <div class="stages-grid">
+            
+            <!-- Stage 1 -->
+            <div class="stage-card stage-1">
+                <div class="stage-badge">
+                    <span>المرحلة 01</span>
+                    <span style="color:#6366f1;">Data Sources</span>
+                </div>
+                <div class="stage-title">استيراد البيانات ومصادرها</div>
+                <div class="step-list">
+                    <div class="step-item">
+                        <strong>railway.csv</strong>
+                        31,653 سجلًا و 18 عمودًا أساسيًا لبيانات الرحلات والتذاكر في المملكة المتحدة.
+                        <div class="step-tech">Tech: CSV / Raw Ingestion</div>
+                    </div>
+                    <div class="step-item">
+                        <strong>بيانات الركاب والتذاكر</strong>
+                        معلومات الشراء، الدفع، الأسعار، المحطات، أوقات الوصول وحالات الرحلات.
+                    </div>
+                    <div class="step-item">
+                        <strong>نطاق البيانات الزمني</strong>
+                        الفترة من 1 يناير 2024 حتى 30 أبريل 2024 بمتوسط 262 رحلة يوميًا.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 2 -->
+            <div class="stage-card stage-2">
+                <div class="stage-badge">
+                    <span>المرحلة 02</span>
+                    <span style="color:#06b6d4;">ETL & Feature Eng.</span>
+                </div>
+                <div class="stage-title">التنظيف وهندسة الخصائص</div>
+                <div class="step-list">
+                    <div class="step-item">
+                        <strong>معالجة التواريخ والأوقات</strong>
+                        توحيد تنسيق التواريخ وتوليد التسلسل الزمني اليومي (121 يومًا).
+                        <div class="step-tech">Tech: Power Query & Python</div>
+                    </div>
+                    <div class="step-item">
+                        <strong>حساب مدد الرحلات والتأخير</strong>
+                        أعمدة محسوبة بدقة بالدقائق:
+                        Journey Duration & Delay Duration
+                        <div class="step-tech">DAX / Calculated Columns</div>
+                    </div>
+                    <div class="step-item">
+                        <strong>الهرمية الزمنية (Date Hierarchies)</strong>
+                        Purchase/Journey Year, Month, Day, Weekday للتحليل الزمني المفصل.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 3 -->
+            <div class="stage-card stage-3">
+                <div class="stage-badge">
+                    <span>المرحلة 03</span>
+                    <span style="color:#f59e0b;">DAX & Data Model</span>
+                </div>
+                <div class="stage-title">نمذجة المقاييس (DAX KPIs)</div>
+                <div class="step-list">
+                    <div class="step-item">
+                        <strong>المؤشرات المالية (Financials)</strong>
+                        Total Revenue (SUM)
+                        Average Ticket Price (AVERAGE)
+                        Daily Revenue Aggregations
+                    </div>
+                    <div class="step-item">
+                        <strong>مؤشرات الكفاءة والتشغيل</strong>
+                        Total Rides, On Time Rides, Delayed Rides, Cancelled Rides, Refund Requests.
+                    </div>
+                    <div class="step-item">
+                        <strong>معدلات الأداء (Rates)</strong>
+                        On Time Rate, Delay Rate, Cancellation Rate عبر دالة DIVIDE الآمنة.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 4 -->
+            <div class="stage-card stage-4">
+                <div class="stage-badge">
+                    <span>المرحلة 04</span>
+                    <span style="color:#10b981;">Machine Learning</span>
+                </div>
+                <div class="stage-title">محرك التنبؤ الذكي (Forecasting)</div>
+                <div class="step-list">
+                    <div class="step-item">
+                        <strong>مقارنة 3 نماذج تنبؤ</strong>
+                        اختبار Baseline (Mean) و Seasonal Naive (Lag 7) و Moving Average (7 Days).
+                        <div class="step-tech">Tech: Python (Pandas/Statsmodels)</div>
+                    </div>
+                    <div class="step-item">
+                        <strong>تقسيم البيانات (Train/Test)</strong>
+                        100 يوم تدريب (Train) و 21 يوم اختبار وتقييم دقة (Test).
+                    </div>
+                    <div class="step-item">
+                        <strong>توليد التوقعات لـ 30 يومًا</strong>
+                        توقع شهر مايو 2024 بمتوسط 270.09 رحلة/يوم وتصدير UK_Train_Rides_Forecast.csv.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 5 -->
+            <div class="stage-card stage-5">
+                <div class="stage-badge">
+                    <span>المرحلة 05</span>
+                    <span style="color:#ec4899;">Dashboard & Viz</span>
+                </div>
+                <div class="stage-title">لوحة Power BI التفاعلية</div>
+                <div class="step-list">
+                    <div class="step-item">
+                        <strong>تصميم واجهة مستخدم متناسقة</strong>
+                        سمة بصرية موحدة (Dark Theme)، بطاقات KPI، وتنسيق رسوم احترافي.
+                        <div class="step-tech">Tech: Power BI Desktop</div>
+                    </div>
+                    <div class="step-item">
+                        <strong>قائمة تنقل رأسية (Page Navigator)</strong>
+                        أيقونات مخصصة وتجربة تصفح مرنة وسريعة بين كافة صفحات التقرير.
+                    </div>
+                    <div class="step-item">
+                        <strong>فلاتر تفاعلية متزامنة</strong>
+                        فلترة حسب محطات المغادرة، درجات التذاكر، وأنواع التذاكر عبر كافة الصفحات.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Dashboard Pages Section -->
+        <div class="pages-showcase">
+            <div class="pages-title">
+                <span>🖥️</span>
+                <span>صفحات لوحة المعلومات التحليلية في Power BI (Dashboard Analytical Pages)</span>
+            </div>
+            <div class="pages-grid">
+                <div class="page-box">
+                    <div class="page-num">الصفحة 01</div>
+                    <div class="page-name-en">Executive Overview</div>
+                    <div class="page-name-ar">نظرة عامة تنفيذية</div>
+                </div>
+                <div class="page-box">
+                    <div class="page-num">الصفحة 02</div>
+                    <div class="page-name-en">Operations</div>
+                    <div class="page-name-ar">تحليل العمليات التشغيلية</div>
+                </div>
+                <div class="page-box">
+                    <div class="page-num">الصفحة 03</div>
+                    <div class="page-name-en">Demand Analysis</div>
+                    <div class="page-name-ar">تحليل حجم الطلب</div>
+                </div>
+                <div class="page-box">
+                    <div class="page-num">الصفحة 04</div>
+                    <div class="page-name-en">Passenger Usage</div>
+                    <div class="page-name-ar">سلوك واستخدام الركاب</div>
+                </div>
+                <div class="page-box">
+                    <div class="page-num">الصفحة 05</div>
+                    <div class="page-name-en">Sales & Revenue</div>
+                    <div class="page-name-ar">المبيعات والأداء المالي</div>
+                </div>
+                <div class="page-box">
+                    <div class="page-num">الصفحة 06</div>
+                    <div class="page-name-en">Forecast Analysis</div>
+                    <div class="page-name-ar">تحليل التنبؤ المستقبلي</div>
+                </div>
+                <div class="page-box">
+                    <div class="page-num">الصفحة 07</div>
+                    <div class="page-name-en">Corridors & Bottlenecks</div>
+                    <div class="page-name-ar">المسارات والاختناقات</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
